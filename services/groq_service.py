@@ -58,7 +58,7 @@ def translate(text: str, target_lang: str, model: str, api_key: str) -> str:
                 if is_rate_limit:
                     raise RuntimeError(
                         "Groq rate limit reached after 4 attempts.\n"
-                        "This PDF may be too large for the free tier (6,000 tokens/min).\n"
+                        "Check the request and token limits for the selected Groq model.\n"
                         "Options:\n"
                         "  • Wait a minute and try again\n"
                         "  • Use Ollama (no rate limit)\n"

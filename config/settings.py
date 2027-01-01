@@ -25,9 +25,8 @@ PROVIDERS: dict[str, dict] = {
         "needs_key": True,
         "env_key": "GROQ_API_KEY",
         "models": [
-            "llama-3.3-70b-versatile",
-            "llama-3.1-8b-instant",
-            "mixtral-8x7b-32768",
+            "openai/gpt-oss-20b",
+            "openai/gpt-oss-120b",
         ],
     },
     "Gemini (alfa)(not recommended)": {

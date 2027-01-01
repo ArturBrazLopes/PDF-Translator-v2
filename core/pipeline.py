@@ -21,7 +21,7 @@ from core.extractor import extract_blocks
 from core.translator import translate_blocks
 from core.generator import generate_pdf
 
-# Limite conservador do Groq free tier (real é 6000, usamos 5000 por segurança)
+# Estimativa de tempo, não uma cota garantida pelo Groq.
 GROQ_FREE_TOKENS_PER_MIN = 5000
 
 # Chars por token (estimativa: 1 token ≈ 4 caracteres)
@@ -116,7 +116,7 @@ def translate_pdf(
         output_path: caminho onde o PDF traduzido será salvo
         target_lang_display: idioma de destino (ex: "Portuguese")
         provider: provider de IA (ex: "Groq")
-        model: modelo de IA (ex: "llama-3.3-70b-versatile")
+        model: modelo de IA (ex: "openai/gpt-oss-20b")
         api_key: chave de API (vazio para Ollama)
         progress_callback: função chamada a cada etapa (current, total, message)
 
@@ -182,11 +182,11 @@ def translate_pdf(
 
     if estimated_min is not None:
         if estimated_min > 2:
-            log(f"⚠️ Large PDF — estimated {estimated_min:.0f}+ min (Groq free tier limit)", "warn")
+            log(f"⚠️ Large PDF — estimated {estimated_min:.0f}+ min (rough Groq estimate)", "warn")
             if progress_callback:
                 progress_callback(0, 1,
                     f"⚠️ Large PDF (~{estimated_tokens:,} tokens). "
-                    f"Estimated time: {estimated_min:.0f}+ min due to Groq free tier limits.")
+                    f"Estimated time: {estimated_min:.0f}+ min. Actual Groq limits vary by model and plan.")
         else:
             if progress_callback:
                 progress_callback(0, 1, f"Estimated tokens: ~{estimated_tokens:,}. Starting translation...")
