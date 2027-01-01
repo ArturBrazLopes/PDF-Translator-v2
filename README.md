@@ -39,7 +39,7 @@ Built as a portfolio project to demonstrate integration between Python, AI APIs,
 
 | Provider | Quality | Speed | Cost | Status |
 |---|---|---|---|---|
-| **Groq** | ⭐⭐⭐⭐⭐ | ⚡ Very fast | Free (1,400 req/day) | ✅ Recommended |
+| **Groq** | ⭐⭐⭐⭐⭐ | ⚡ Very fast | Free tier | ✅ Recommended |
 | **Ollama** | ⭐⭐⭐⭐ | 🐢 Depends on hardware | Free forever | ✅ Works great |
 | **OpenRouter** | ⭐⭐⭐⭐ | ⚡ Fast | Free (limited) | ⚠️ Unstable free tier |
 | **Gemini** | ⭐⭐⭐⭐⭐ | ⚡ Fast | Free (limited) | ⚠️ Regional issues |
@@ -57,7 +57,7 @@ Built as a portfolio project to demonstrate integration between Python, AI APIs,
 | pdfplumber | PDF text extraction with formatting detection |
 | ReportLab | Translated PDF generation |
 | pytesseract + Pillow | OCR for scanned PDFs |
-| Groq API | AI translation (Llama 3.3 70B) |
+| Groq API | AI translation (GPT OSS 20B / 120B) |
 | Ollama | Local AI inference |
 
 ---
@@ -185,7 +185,7 @@ The download may take a few minutes depending on your internet speed.
 
 ### ⚠️ Limitations
 
-- Groq free tier: ~1,400 requests/day and 6,000 tokens/minute
+- Groq starts with `openai/gpt-oss-20b`. You can select `openai/gpt-oss-120b` in **Model**. Check [Groq’s current limits](https://console.groq.com/docs/rate-limits) before translating a long PDF.
 - OpenRouter free models change frequently and may be unavailable at any time
 - Gemini may not work in all regions
 - OCR quality depends on scan resolution — 150 DPI or higher recommended
@@ -218,7 +218,7 @@ Desenvolvido como projeto de portfólio para demonstrar integração entre Pytho
 
 | Provedor | Qualidade | Velocidade | Custo | Status |
 |---|---|---|---|---|
-| **Groq** | ⭐⭐⭐⭐⭐ | ⚡ Muito rápido | Gratuito (1.400 req/dia) | ✅ Recomendado |
+| **Groq** | ⭐⭐⭐⭐⭐ | ⚡ Muito rápido | Plano gratuito | ✅ Recomendado |
 | **Ollama** | ⭐⭐⭐⭐ | 🐢 Depende do hardware | Gratuito para sempre | ✅ Funciona bem |
 | **OpenRouter** | ⭐⭐⭐⭐ | ⚡ Rápido | Gratuito (limitado) | ⚠️ Tier gratuito instável |
 | **Gemini** | ⭐⭐⭐⭐⭐ | ⚡ Rápido | Gratuito (limitado) | ⚠️ Problemas regionais |
@@ -236,7 +236,7 @@ Desenvolvido como projeto de portfólio para demonstrar integração entre Pytho
 | pdfplumber | Extração de texto com detecção de formatação |
 | ReportLab | Geração do PDF traduzido |
 | pytesseract + Pillow | OCR para PDFs escaneados |
-| Groq API | Tradução com IA (Llama 3.3 70B) |
+| Groq API | Tradução com IA (GPT OSS 20B / 120B) |
 | Ollama | Inferência local de IA |
 
 ---
@@ -364,7 +364,7 @@ O download pode demorar alguns minutos dependendo da sua internet.
 
 ### ⚠️ Limitações
 
-- Plano gratuito do Groq: ~1.400 requisições por dia e 6.000 tokens por minuto
+- O Groq começa com `openai/gpt-oss-20b`. Você pode selecionar `openai/gpt-oss-120b` em **Model**. Confira os [limites atuais do Groq](https://console.groq.com/docs/rate-limits) antes de traduzir um PDF longo.
 - Modelos gratuitos do OpenRouter mudam frequentemente e podem estar indisponíveis
 - Gemini pode não funcionar em todas as regiões
 - Qualidade do OCR depende da resolução do scan — recomendado 150 DPI ou mais
